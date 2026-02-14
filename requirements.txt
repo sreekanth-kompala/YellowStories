@@ -1,0 +1,46 @@
+# YellowStories - Automated Content Creation System
+# Python 3.10+
+
+# AI & API Integration
+anthropic>=0.18.0
+openai>=1.12.0
+
+# Video Processing
+moviepy>=1.0.3
+Pillow>=10.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Audio Processing
+gtts>=2.5.0
+pydub>=0.25.1
+
+# YouTube API
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.1.1
+
+# Stock Footage APIs
+pexels-api>=1.0.1
+requests>=2.31.0
+
+# Scheduling & Automation
+APScheduler>=3.10.4
+schedule>=1.2.0
+
+# Data & Configuration
+PyYAML>=6.0.1
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+
+# Database (Optional for tracking)
+sqlalchemy>=2.0.23
+
+# Utilities
+tqdm>=4.66.1
+loguru>=0.7.2
+rich>=13.7.0
+
+# Testing
+pytest>=7.4.3
+pytest-cov>=4.1.0

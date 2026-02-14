@@ -1,0 +1,169 @@
+# YellowStories Configuration File
+
+# Story Generation Settings
+story:
+  model: "claude-sonnet-4-5-20250929"
+  max_tokens: 4000
+  temperature: 0.9
+
+  # Story parameters
+  length: "medium"  # short (30s), medium (60s), long (120s)
+  genres:
+    - scifi
+    - fantasy
+    - thriller
+    - mystery
+    - adventure
+
+  # Story structure
+  scenes: 3
+  include_dialogue: true
+  narrative_style: "cinematic"
+
+# Video Creation Settings
+video:
+  # Resolution
+  width: 1920
+  height: 1080
+  fps: 30
+
+  # Visual style
+  use_stock_footage: true
+  use_ai_images: false  # Set to true if you have Stable Diffusion/DALL-E
+
+  # Stock footage sources
+  footage_sources:
+    - pexels
+    - pixabay
+
+  # Text overlays
+  show_subtitles: true
+  subtitle_style:
+    font: "Arial-Bold"
+    size: 48
+    color: "white"
+    position: "bottom"
+
+  # Transitions
+  transition_duration: 0.5
+  transition_type: "crossfade"
+
+# Audio Settings
+audio:
+  # Voice generation
+  use_ai_voice: false  # Set true if using ElevenLabs
+  use_gTTS: true  # Google Text-to-Speech (free)
+
+  voice_settings:
+    language: "en"
+    speed: 1.0
+    pitch: 1.0
+
+  # Background music
+  add_background_music: false
+  music_volume: 0.3
+
+# YouTube Settings
+youtube:
+  # Publishing
+  auto_publish: false  # Requires manual approval by default
+
+  # Video metadata
+  title_template: "[AI Story] {title} | YellowStories"
+  description_template: |
+    🎬 An original AI-generated story created by YellowStories
+
+    📖 Story: {synopsis}
+
+    ⚡ Generated using Claude AI
+    🎥 Visuals: Stock footage from Pexels/Pixabay
+    🤖 This is 100% AI-generated content
+
+    #AIStories #ShortFilm #CreativeAI #YellowStories
+
+  tags:
+    - "AI Stories"
+    - "Short Film"
+    - "Creative Writing"
+    - "AI Generated"
+    - "YellowStories"
+
+  # Video settings
+  category_id: 24  # Entertainment
+  privacy: "public"  # public, unlisted, private
+
+  # Thumbnails
+  generate_thumbnail: true
+  thumbnail_style: "cinematic"
+
+# Scheduling Settings
+scheduler:
+  enabled: true
+
+  # Schedule (cron-like format)
+  # Format: "HH:MM"
+  publish_times:
+    - "09:00"  # 9 AM
+    - "18:00"  # 6 PM
+
+  # Days of week (0=Monday, 6=Sunday)
+  active_days: [0, 1, 2, 3, 4, 5, 6]  # Every day
+
+  # Timezone
+  timezone: "UTC"
+
+# Content Safety Settings
+safety:
+  # Content moderation
+  enable_moderation: true
+
+  # Forbidden topics/words
+  content_filters:
+    - violence
+    - explicit_content
+    - political_extremism
+    - hate_speech
+
+  # Require manual review before publishing
+  require_approval: true
+
+  # Copyright safety
+  avoid_copyrighted_content: true
+
+# Logging Settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+  log_file: "logs/yellowstories.log"
+  max_file_size_mb: 10
+  backup_count: 5
+
+# Output Settings
+output:
+  directory: "./output"
+
+  # File naming
+  filename_template: "{date}_{genre}_{title}"
+
+  # Keep intermediate files
+  keep_script: true
+  keep_audio: true
+  keep_video_parts: false
+
+  # Archive settings
+  archive_after_publish: true
+  archive_directory: "./output/archive"
+
+# Performance Settings
+performance:
+  # Parallel processing
+  max_workers: 2
+
+  # Video encoding
+  video_codec: "libx264"
+  audio_codec: "aac"
+  video_bitrate: "5000k"
+  audio_bitrate: "192k"
+
+  # Optimization
+  use_gpu: false  # Set true if GPU available
