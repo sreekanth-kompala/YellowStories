@@ -2,12 +2,46 @@
 
 # Story Generation Settings
 story:
-  model: "claude-sonnet-4-5-20250929"
+  # AI Provider Selection
+  # Options: "claude" (paid), "gemini" (free), "groq" (free)
+  provider: "groq" # Change this to switch providers
+
+  # Common settings for all providers
   max_tokens: 4000
   temperature: 0.9
 
+  # Provider-specific configurations
+  providers:
+    # Anthropic Claude (Paid - Best Quality)
+    # Cost: ~$0.01-0.10 per story
+    claude:
+      model: "claude-sonnet-4-5-20250929"
+      api_key_env: "ANTHROPIC_API_KEY"
+      tier: "paid"
+      quality: "excellent"
+
+    # Google Gemini (Free - Good Quality)
+    # Free tier: 15 req/min, 1,500 req/day
+    gemini:
+      model: "gemini-pro" # or "gemini-1.5-pro" for better quality
+      api_key_env: "GEMINI_API_KEY"
+      tier: "free"
+      quality: "good"
+
+    # Groq (Free - Fast & Good Quality)
+    # Free tier: 30 req/min, 14,400 req/day
+    groq:
+      model: "llama-3.3-70b-versatile" # Updated to latest model
+      api_key_env: "GROQ_API_KEY"
+      tier: "free"
+      quality: "good"
+      # Alternative models:
+      # - "llama-3.3-70b-versatile" (best quality, recommended)
+      # - "llama-3.1-8b-instant" (faster, good quality)
+      # - "mixtral-8x7b-32768" (creative, longer context)
+
   # Story parameters
-  length: "medium"  # short (30s), medium (60s), long (120s)
+  length: "medium" # short (30s), medium (60s), long (120s)
   genres:
     - scifi
     - fantasy
@@ -22,22 +56,92 @@ story:
 
 # Video Creation Settings
 video:
+  # Video Generation Mode
+  # Options: "ai_video" (3D cinematic AI), "stock_footage" (traditional)
+  mode: "ai_video"
+
+  # AI Video Provider Selection
+  # Options: "replicate" (open-source, very cheap), "huggingface" (open-source, free tier), "luma" (proprietary, free limited)
+  ai_provider: "replicate"  # OPEN-SOURCE DEFAULT (pay-per-use ~$0.01-0.05 per video)
+
+  # AI Video Providers Configuration
+  ai_providers:
+    # ⭐ REPLICATE - OPEN SOURCE MODELS (DEFAULT)
+    # Uses Stable Video Diffusion (open-source by Stability AI)
+    # Cost: ~$0.01-0.05 per video (very cheap pay-per-use)
+    # No monthly subscription, only pay for what you use
+    replicate:
+      api_key_env: "REPLICATE_API_TOKEN"
+      # Open-source models available:
+      model: "stability-ai/stable-video-diffusion:3f0457e4619daac51203dedb472816fd4af51f3149fa7a9e0b5ffcf1b8172438"
+      # Alternative open-source models:
+      # - "deforum/deforum_stable_diffusion" (artistic animations)
+      # - "andreasjansson/stable-diffusion-animation" (smooth transitions)
+      # - "lucataco/animate-diff" (character animation)
+      tier: "open-source"
+      quality: "good"
+      cost_per_video: 0.03  # ~3 cents per video
+      limits: "unlimited (pay-per-use)"
+      video_duration: 2.3  # seconds
+      opensource: true
+
+    # HUGGING FACE - OPEN SOURCE MODELS (FREE TIER)
+    # Uses community models, free tier available
+    # Best for: Testing, low-volume usage
+    huggingface:
+      api_key_env: "HUGGINGFACE_API_KEY"
+      model: "stabilityai/stable-video-diffusion-img2vid-xt"  # Open-source model
+      # Alternative models:
+      # - "damo-vilab/text-to-video-ms-1.7b" (text-to-video)
+      # - "ali-vilab/i2vgen-xl" (image-to-video)
+      tier: "open-source"
+      quality: "good"
+      cost_per_video: 0.0  # Free tier
+      limits: "rate-limited on free tier"
+      video_duration: 3.0  # seconds
+      opensource: true
+
+    # LUMA AI - PROPRIETARY (Optional, best quality)
+    # Closed-source, but high quality
+    # FREE: 30 videos/month
+    luma:
+      api_key_env: "LUMA_API_KEY"
+      tier: "proprietary"
+      quality: "excellent"
+      cost_per_video: 0.0  # Free tier
+      limits: "30 videos/month"
+      video_duration: 5  # seconds
+      opensource: false
+
+    # LEONARDO.AI - PROPRIETARY (Optional)
+    # Closed-source, good for characters
+    # FREE: 150 tokens/day
+    leonardo:
+      api_key_env: "LEONARDO_API_KEY"
+      tier: "proprietary"
+      quality: "good"
+      cost_per_video: 0.0  # Free tier
+      limits: "150 tokens/day"
+      video_duration: 4  # seconds
+      opensource: false
+
   # Resolution
   width: 1920
   height: 1080
   fps: 30
 
   # Visual style
-  use_stock_footage: true
-  use_ai_images: false  # Set to true if you have Stable Diffusion/DALL-E
+  use_stock_footage: false  # Now using AI video generation
+  use_ai_images: false
+  show_title: true  # Show title overlay
 
-  # Stock footage sources
+  # Stock footage sources (fallback)
   footage_sources:
     - pexels
     - pixabay
 
   # Text overlays
-  show_subtitles: true
+  show_subtitles: false  # AI videos have better visuals
   subtitle_style:
     font: "Arial-Bold"
     size: 48
@@ -50,14 +154,27 @@ video:
 
 # Audio Settings
 audio:
-  # Voice generation
-  use_ai_voice: false  # Set true if using ElevenLabs
-  use_gTTS: true  # Google Text-to-Speech (free)
+  # Voice Provider Selection
+  # Options: "gtts" (free, robotic), "elevenlabs" (free tier, emotional)
+  voice_provider: "gtts"  # FREE default
 
+  # Voice Provider Settings
   voice_settings:
-    language: "en"
-    speed: 1.0
-    pitch: 1.0
+    # Google Text-to-Speech (FREE, always available)
+    gtts:
+      language: "en"
+      speed: 1.0
+      tier: "free"
+
+    # ElevenLabs (FREE: 10,000 chars/month, ~10 videos)
+    # Best for: Emotional, natural narration
+    elevenlabs:
+      api_key_env: "ELEVENLABS_API_KEY"
+      voice_id: "21m00Tcm4TlvDq8ikWAM"  # Rachel voice
+      model: "eleven_monolingual_v1"
+      tier: "free"
+      quality: "excellent"
+      limits: "10,000 characters/month"
 
   # Background music
   add_background_music: false
@@ -66,7 +183,7 @@ audio:
 # YouTube Settings
 youtube:
   # Publishing
-  auto_publish: false  # Requires manual approval by default
+  auto_publish: false # Requires manual approval by default
 
   # Video metadata
   title_template: "[AI Story] {title} | YellowStories"
@@ -89,8 +206,8 @@ youtube:
     - "YellowStories"
 
   # Video settings
-  category_id: 24  # Entertainment
-  privacy: "public"  # public, unlisted, private
+  category_id: 24 # Entertainment
+  privacy: "public" # public, unlisted, private
 
   # Thumbnails
   generate_thumbnail: true
@@ -103,11 +220,11 @@ scheduler:
   # Schedule (cron-like format)
   # Format: "HH:MM"
   publish_times:
-    - "09:00"  # 9 AM
-    - "18:00"  # 6 PM
+    - "09:00" # 9 AM
+    - "18:00" # 6 PM
 
   # Days of week (0=Monday, 6=Sunday)
-  active_days: [0, 1, 2, 3, 4, 5, 6]  # Every day
+  active_days: [0, 1, 2, 3, 4, 5, 6] # Every day
 
   # Timezone
   timezone: "UTC"
@@ -132,7 +249,7 @@ safety:
 
 # Logging Settings
 logging:
-  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  level: "INFO" # DEBUG, INFO, WARNING, ERROR
   log_to_file: true
   log_file: "logs/yellowstories.log"
   max_file_size_mb: 10
@@ -166,4 +283,4 @@ performance:
   audio_bitrate: "192k"
 
   # Optimization
-  use_gpu: false  # Set true if GPU available
+  use_gpu: false # Set true if GPU available

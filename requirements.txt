@@ -1,9 +1,19 @@
 # YellowStories - Automated Content Creation System
 # Python 3.10+
 
-# AI & API Integration
-anthropic>=0.18.0
-openai>=1.12.0
+# AI & API Integration - Multi-Provider Support
+# Free providers
+google-generativeai>=0.3.0  # Google Gemini (Free)
+groq>=0.4.1                  # Groq API (Free, Fast)
+
+# Paid providers
+anthropic>=0.18.0            # Claude (Best quality, paid)
+openai>=1.12.0               # OpenAI (Optional)
+
+# AI Video Generation - Open Source Providers
+replicate>=0.20.0            # Replicate API (open-source models, pay-per-use)
+huggingface-hub>=0.20.0      # Hugging Face API (open-source models, free tier)
+elevenlabs>=0.2.27           # ElevenLabs voice (free tier)
 
 # Video Processing
 moviepy>=1.0.3
@@ -35,6 +45,9 @@ pydantic>=2.5.0
 
 # Database (Optional for tracking)
 sqlalchemy>=2.0.23
+
+# Web Application
+streamlit>=1.31.0           # Web UI framework
 
 # Utilities
 tqdm>=4.66.1
